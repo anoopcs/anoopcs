@@ -1,655 +1,817 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr. Anoop C. S. | Portfolio</title>
-  <style>
-    :root {
-      --primary: #0f4c81;
-      --primary-light: #e8f1f8;
-      --text-main: #1f2937;
-      --text-muted: #4b5563;
-      --bg-page: #ffffff;
-      --bg-card: #f8fafc;
-      --border-color: #e2e8f0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Anoop C. S. | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --text-dark: #0f172a;
+            --text-light: #475569;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --meta-bg: #eff6ff;
+        }
 
-    * {
-      box-sizing: border-box;
-    }
+        [data-theme="dark"] {
+            --primary: #60a5fa;
+            --primary-light: #3b82f6;
+            --text-dark: #f8fafc;
+            --text-light: #cbd5e1;
+            --bg-light: #0f172a;
+            --border-color: #334155;
+            --white: #1e293b;
+            --card-bg: #1e293b;
+            --meta-bg: #1e3a8a;
+        }
 
-    html {
-      scroll-behavior: smooth;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.65;
-      color: var(--text-main);
-      background-color: var(--bg-page);
-      margin: 0;
-      padding: 0;
-    }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    /* Navigation Bar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--border-color);
-      backdrop-filter: blur(6px);
-    }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
 
-    .nav-container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--white);
+            opacity: 0.98;
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: var(--transition);
+        }
 
-    .brand {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-decoration: none;
-    }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      padding: 0;
-      margin: 0;
-    }
+        .logo {
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.25rem;
+        }
 
-    nav a {
-      text-decoration: none;
-      color: var(--text-main);
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.2s ease;
-    }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
 
-    nav a:hover {
-      color: var(--primary);
-    }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
 
-    /* Main Container */
-    main {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 30px 20px 60px;
-    }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
 
-    section {
-      margin-bottom: 48px;
-      scroll-margin-top: 75px;
-    }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
 
-    h2 {
-      font-size: 1.5rem;
-      color: var(--primary);
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 6px;
-      margin-bottom: 22px;
-    }
+        /* Dark Mode Button Styles */
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            width: 36px;
+            height: 36px;
+        }
 
-    h3 {
-      font-size: 1.1rem;
-      margin: 0 0 4px;
-      color: var(--text-main);
-    }
+        .theme-toggle:hover {
+            background-color: var(--border-color);
+        }
 
-    /* Hero / About Section */
-    .hero {
-      display: flex;
-      gap: 28px;
-      align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 28px;
-    }
+        /* Layout Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
 
-    .hero-avatar {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--primary);
-      flex-shrink: 0;
-      background-color: var(--primary-light);
-    }
+        main {
+            padding-top: 5rem;
+        }
 
-    .hero-info h1 {
-      margin: 0 0 6px;
-      font-size: 1.9rem;
-      color: var(--text-main);
-    }
+        section {
+            padding: 3.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
 
-    .hero-role {
-      font-weight: 600;
-      color: var(--primary);
-      margin: 0 0 4px;
-      font-size: 1.05rem;
-    }
+        section:last-of-type {
+            border-bottom: none;
+        }
 
-    .hero-affil {
-      color: var(--text-muted);
-      margin: 0 0 10px;
-      font-size: 0.95rem;
-    }
+        .section-title {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
 
-    .hero-email {
-      margin: 0 0 14px;
-      font-size: 0.95rem;
-    }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-light);
+            border-radius: 2px;
+        }
 
-    .hero-email a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 500;
-    }
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            padding: 2rem 0;
+        }
 
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
+        .hero-img {
+            width: 180px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+        }
 
-    .profile-link {
-      display: inline-block;
-      padding: 5px 12px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--primary);
-      background: var(--primary-light);
-      border-radius: 6px;
-      text-decoration: none;
-    }
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
 
-    .interest-tag {
-      display: inline-block;
-      padding: 5px 12px;
-      font-size: 0.85rem;
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      color: var(--text-main);
-    }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
 
-    /* Timeline Cards (Education & Experience) */
-    .timeline-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+        .hero-location {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
 
-    .timeline-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-left: 4px solid var(--primary);
-      border-radius: 8px;
-      padding: 16px 20px;
-    }
+        .hero-email {
+            margin-bottom: 1rem;
+        }
 
-    .timeline-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+        .hero-email a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
 
-    .timeline-date {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 2px 10px;
-      border-radius: 12px;
-    }
+        .hero-email a:hover {
+            text-decoration: underline;
+        }
 
-    .timeline-org {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin: 4px 0 0;
-    }
+        /* Research Profiles Links */
+        .profile-links {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
 
-    .timeline-details {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 0.92rem;
-      color: var(--text-main);
-    }
+        .profile-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            background-color: var(--card-bg);
+            transition: var(--transition);
+        }
 
-    /* Skills Section */
-    .skill-group {
-      margin-bottom: 18px;
-    }
+        .profile-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
 
-    .skill-group h3 {
-      font-size: 1rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
+        /* Interests Tags */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
 
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+        .tag {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
 
-    .skill-tags span {
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 500;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.92rem;
-    }
+        .tag:hover {
+            background-color: var(--primary);
+            color: var(--bg-light);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
 
-    /* Certifications and Memberships Two-Column Grid */
-    .cert-membership-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
+        /* Cards Architecture */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
 
-    .sub-column {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 22px;
-    }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
 
-    .sub-column h3 {
-      color: var(--primary);
-      font-size: 1.15rem;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-    }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
 
-    .sub-column ul {
-      margin: 0;
-      padding-left: 20px;
-    }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
 
-    .sub-column li {
-      margin-bottom: 12px;
-      font-size: 0.95rem;
-    }
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
 
-    .sub-column li:last-child {
-      margin-bottom: 0;
-    }
+        .card-meta {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            background-color: var(--meta-bg);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
 
-    /* Publications */
-    .pub-list {
-      padding-left: 22px;
-      margin: 0;
-    }
+        [data-theme="dark"] .card-meta {
+            color: #ffffff;
+        }
 
-    .pub-list li {
-      margin-bottom: 14px;
-      font-size: 0.95rem;
-    }
+        .card-institution {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
 
-    /* Teaching & Courses */
-    .teaching-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
+        .card-details {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 0.5rem;
+        }
 
-    .course-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 18px 20px;
-    }
+        .card-details li {
+            position: relative;
+            padding-left: 1.25rem;
+            font-size: 0.925rem;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
 
-    .course-box h3 {
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
+        .card-details li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary-light);
+            font-weight: bold;
+        }
 
-    .course-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+        /* Skills Layout */
+        .skills-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
 
-    .course-pill {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-    }
+        .skill-group h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
 
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 24px 20px;
-      border-top: 1px solid var(--border-color);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
 
-    @media (max-width: 768px) {
-      .hero {
-        flex-direction: column;
-        text-align: center;
-      }
-      .badge-row {
-        justify-content: center;
-      }
-      .cert-membership-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+        .skill-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+
+        /* Publications Layout */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .pub-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .pub-item:hover {
+            border-color: var(--primary-light);
+            padding-left: 1.75rem;
+        }
+
+        .pub-number {
+            font-weight: 700;
+            color: var(--primary-light);
+            min-width: 20px;
+        }
+
+        .pub-text {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        /* Teaching Layout */
+        .accordion-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .teaching-block h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            border-left: 3px solid var(--primary);
+            padding-left: 0.75rem;
+        }
+
+        .course-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .course-badge {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.75rem;
+                padding: 0.75rem 1rem;
+            }
+            .nav-right {
+                flex-direction: column;
+                gap: 0.75rem;
+                width: 100%;
+            }
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+            main {
+                padding-top: 10rem;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .hero-img {
+                width: 140px;
+                height: 175px;
+            }
+            .profile-links {
+                justify-content: center;
+            }
+            .tags-container {
+                justify-content: center;
+            }
+            .card-header {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+            .card-meta {
+                align-self: flex-start;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <div class="nav-container">
-      <a href="#about" class="brand">Dr. Anoop C. S.</a>
-      <nav>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#certifications">Certifications</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#teaching">Teaching</a></li>
-        </ul>
-      </nav>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Dr. Anoop C. S.</a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills</a></li>
+					<li><a href="#certifications">Certifications</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#teaching">Teaching</a></li>
+                </ul>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main>
+            <section id="about" class="hero">
+                <img src="Anoop-C-S-5.webp" alt="Dr. Anoop C. S." class="hero-img" onerror="this.style.display='none'">
+                <div class="hero-content">
+                    <h1>Dr. Anoop C. S.</h1>
+                    <div class="hero-subtitle">Assistant Professor</div>
+                    <div class="hero-location">Dept. of Electronics and Communication Engineering</div>
+                    <div class="hero-location">Govt. Engineering College, Sreekrishnapuram, Palakkad, Kerala, India</div>
+                    <div class="hero-email">e-mail: <a href="mailto:anoopcs@gecskp.ac.in">anoopcs@gecskp.ac.in</a></div>
+                    
+                    <div class="profile-links">
+                        <a href="https://scholar.google.com/citations?user=d34-j24AAAAJ&hl=en" target="_blank" class="profile-btn">
+                            Google Scholar
+                        </a>                        
+                        <a href="https://orcid.org/0000-0003-2850-9696" target="_blank" class="profile-btn">
+                            ORCID
+                        </a>   
+                        <a href="https://www.scopus.com/authid/detail.uri?authorId=57222742885" target="_blank" class="profile-btn">
+                            SCOPUS
+                        </a>
+                        <a href="https://www.webofscience.com/wos/author/record/57897978" target="_blank" class="profile-btn">
+                            Web of Science
+                        </a>
+                        <a href="https://www.researchgate.net/profile/Anoop-C-S-5" target="_blank" class="profile-btn">
+                            ResearchGate
+                        </a>
+                    </div>
+
+                    <div class="tags-container">
+                        <span class="tag">Deep Learning</span>
+                        <span class="tag">Speech Recognition</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Signal Processing</span>
+                        <span class="tag">Natural Language Processing</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="education">
+                <h3 class="section-title">Education</h3>
+                <div class="grid-layout">
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Ph.D. in Electrical Engineering</div>
+                            <div class="card-meta">2019 - 2023</div>
+                        </div>
+                        <div class="card-institution">Indian Institute of Science (IISc), Bengaluru, India</div>
+                        <ul class="card-details">
+                            <li>Thesis Title: Automatic speech recognition for low-resource Indian languages</li>
+                            <li>Supervisor: Prof. A. G. Ramakrishnan, Dept. of Electrical Engineering, IISc</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Master of Engineering (M.E.)</div>
+                            <div class="card-meta">2013 - 2015</div>
+                        </div>
+                        <div class="card-institution">Indian Institute of Science (IISc), Bengaluru, India</div>
+                        <ul class="card-details">
+                            <li>Specialisation: Signal Processing</li>
+                            <li>Supervisor: Prof. A. G. Ramakrishnan, Dept. of Electrical Engineering, IISc</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Bachelor of Technology (B.Tech.)</div>
+                            <div class="card-meta">2000 - 2004</div>
+                        </div>
+                        <div class="card-institution">Dept. of Electronics and Communication Engineering, College of Engineering, Thiruvananthapuram, Kerala, India</div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="experience">
+                <h3 class="section-title">Experience</h3>
+                <div class="grid-layout">
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Assistant Professor</div>
+                            <div class="card-meta">2025 - Present</div>
+                        </div>
+                        <div class="card-institution">Dept. of Electronics and Communication Engineering, Govt. Engineering College, Palakkad, Kerala, India</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Assistant Professor</div>
+                            <div class="card-meta">2022 - 2025</div>
+                        </div>
+                        <div class="card-institution">Dept. of Applied Electronics and Instrumentation, Govt. Engineering College, Kozhikode, Kerala, India</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Assistant Professor</div>
+                            <div class="card-meta">2010 - 2022</div>
+                        </div>
+                        <div class="card-institution">Dept. of Electronics and Communication Engineering, Govt. Engineering College, Sreekrishnapuram, Palakkad, Kerala, India</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Senior System Engineer</div>
+                            <div class="card-meta">2007 - 2010</div>
+                        </div>
+                        <div class="card-institution">IBM India Private Limited, Manyata Embassy Business Park, Outer Ring Road, Nagavara, Bengaluru</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Scientist B</div>
+                            <div class="card-meta">2006 - 2007</div>
+                        </div>
+                        <div class="card-institution">Govt. of India, New Delhi</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Programmer Analyst</div>
+                            <div class="card-meta">2004 - 2006</div>
+                        </div>
+                        <div class="card-institution">Cognizant Technology Solutions India Private Ltd., Chennai</div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="skills">
+				<h3 class="section-title">Skills</h3>
+				
+				<div class="skill-category">
+					<h4>Languages</h4>
+					<p>Python, Shell, C, Java, HTML</p>
+				</div>
+
+				<div class="skill-category">
+					<h4>Tools &amp; Software</h4>
+					<p>Kaldi, ESPNet, PyTorch, HTK, MATLAB, Eclipse, LaTeX</p>
+				</div>
+
+				<div class="skill-category">
+					<h4>Operating Systems</h4>
+					<p>Unix/Linux, Windows, Mac OS</p>
+				</div>
+			</section>
+
+			<section id="certifications">
+				<h3 class="section-title">Certifications and Memberships</h3>
+				
+				<div style="display: flex; flex-wrap: wrap; gap: 24px;">
+					<!-- Sub-column 1: Certifications -->
+					<div style="flex: 1; min-width: 280px;">
+						<h4>Certifications</h4>
+						<ul>
+							<li>Indo-Universal Collaboration for Engineering Education (IUCEE) International Educator Certification Program, Spring 2025 – IUCEE Foundation</li>
+							<li>Artificial Intelligence Foundation Certification – Infosys Springboard</li>
+							<li>Artificial Intelligence Primer Certification – Infosys Springboard</li>
+							<li>Sun Certified Web Component Developer (SCWCD)</li>
+							<li>Sun Certified Java Programmer (SCJP)</li>
+						</ul>
+					</div>
+
+					<!-- Sub-column 2: Memberships -->
+					<div style="flex: 1; min-width: 280px;">
+						<h4>Memberships</h4>
+						<ul>
+							<li>IEEE Member</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+            <section id="publications">
+              <h3 class="section-title">Publications</h3>                
+              <div class="pub-list">
+                <div class="pub-item">
+                  <span class="pub-number">1</span>
+                  <span class="pub-text">V. Madhu, M. Suresh, M. Umapathy, <strong>C. S. Anoop</strong> and P. Ezudheen, “Exploration of time-frequency approaches for phase fraction estimation in two-phase flow systems,” <em>Flow Measurement and Instrumentation</em>, 2026.</span>
+                </div>
+                <div class="pub-item">
+                  <span class="pub-number">2</span>
+                  <span class="pub-text">N. P. Jesna, <strong>C. S. Anoop</strong> and N. Anuraj, “IoT-Based Smart Warehouse Monitoring System with Multisensor Integration and Real-Time Analytics,” <em>2026 IEEE 5th International Conference on Signal Processing, Informatics, Communication and Energy Systems (SPICES)</em>, Kannur, India, 2026.</span>
+                </div>
+                <div class="pub-item">
+                  <span class="pub-number">3</span>
+                  <span class="pub-text"><strong>Anoop C. S.</strong> and A. G. Ramakrishnan, “Suitability of syllable-based modeling units for end-to-end speech recognition in Sanskrit and other Indian languages“, <em>Expert Systems with Applications</em>, 2023.</span>
+                </div>
+                <div class="pub-item">
+                  <span class="pub-number">4</span>
+                  <span class="pub-text"><strong>Anoop C. S.</strong> and A. G. Ramakrishnan, “Meta-learning for Indian languages: Performance analysis and improvements with linguistic similarity measures“, <em>IEEE Access</em>, 2023.</span>
+                </div>
+                <div class="pub-item">
+                  <span class="pub-number">5</span>
+                  <span class="pub-text"><strong>Anoop C. S.</strong> and A. G. Ramakrishnan, “Exploring a unified ASR for multiple South Indian languages leveraging multilingual acoustic and language models“, <em>IEEE Spoken Language Technology Workshop (SLT)</em>, 2023.</span>
+                </div>
+                <div class="pub-item">
+                  <span class="pub-number">6</span>
+                  <span class="pub-text"><strong>Anoop C S</strong>, Prathosh A P, AG Ramakrishnan, “Unsupervised domain adaptation schemes for building ASR in low-resource languages“, <em>IEEE Automatic Speech Recognition and Understanding (ASRU) Workshop</em>, 2021.</span>
+                </div>
+                <div class="pub-item">
+                  <span class="pub-number">7</span>
+                  <span class="pub-text">Meghanani A., <strong>C. S. Anoop</strong> and A. G. Ramakrishnan, “An exploration of log-mel spectrogram features for Alzheimer’s dementia recognition from spontaneous speech“, <em>Proc. 8th IEEE Spoken Language Technology Workshop (SLT)</em>, 2021.</span>
+                </div>
+                <div class="pub-item">
+                  <span class="pub-number">8</span>
+                  <span class="pub-text">Meghanani A., <strong>C. S. Anoop</strong> and A. G. Ramakrishnan, ”Recognition of Alzheimer’s Dementia from the Transcriptions of Spontaneous Speech Using fastText and CNN Models“, <em>Frontiers in Computer Science</em>, 2021.</span>
+                </div>
+                <div class="pub-item">
+                  <span class="pub-number">9</span>
+                  <span class="pub-text"><strong>C. S. Anoop</strong> and A. G. Ramakrishnan, “Investigation of different G2P schemes for speech recognition in Sanskrit“, <em>International Conference on Neural Information Processing (ICONIP)</em>, 2021.</span>
+                </div>
+                <div class="pub-item">
+                  <span class="pub-number">10</span>
+                  <span class="pub-text"><strong>C. S. Anoop</strong> and A. G. Ramakrishnan, “CTC-based End-to-End ASR for the Low Resource Sanskrit Language with Spectrogram Augmentation“, <em>National Conference on Communications (NCC)</em>, 2021.</span>
+                </div>
+                <div class="pub-item">
+                  <span class="pub-number">11</span>
+                  <span class="pub-text"><strong>C. S. Anoop</strong> and A. G. Ramakrishnan, ”Automatic Speech Recognition for Sanskrit,” <em>2nd International Conference on Intelligent Computing, Instrumentation and Control Technologies (ICICICT)</em>, 2019.</span>
+                </div>
+              </div>
+            </section>
+
+
+            <section id="teaching">
+                <h3 class="section-title">Teaching & Courses</h3>
+                <div class="accordion-container">
+                    
+                    <div class="teaching-block">
+                        <h4>APJ Abdul Kalam Technological University (KTU)</h4>
+                        <div class="course-cloud">
+                            <span class="course-badge">ECT463 Machine Learning</span>
+                            <span class="course-badge">221TEC004 Topics in Machine Learning</span>
+                            <span class="course-badge">EC202 Signals and Systems</span>
+                            <span class="course-badge">EC301 Digital Signal Processing</span>
+                            <span class="course-badge">EC370 Digital Image Processing</span>
+                            <span class="course-badge">EC201 Network Theory</span>
+                            <span class="course-badge">EC100 Basic Electronics Engineering</span>
+                            <span class="course-badge">HS 210 Life skills</span>
+                            <span class="course-badge">EC333 DSP Lab</span>
+                            <span class="course-badge">EC223 Electronic Design Automation Lab</span>
+                            <span class="course-badge">EST200 Design and Engineering</span>
+                            <span class="course-badge">AET304 Process Dynamics and Control</span>
+                        </div>
+                    </div>
+
+                    <div class="teaching-block">
+                        <h4>University of Calicut</h4>
+                        <div class="course-cloud">
+                            <span class="course-badge">EC09 501 Digital Signal Processing</span>
+                            <span class="course-badge">EC09 L25 Probability and Random Processes</span>
+                            <span class="course-badge">EC09 801 Data and Communication Networks</span>
+                            <span class="course-badge">EC04 803 Communication Switching Systems</span>
+                            <span class="course-badge">EC04 504 Electromagnetic Field Theory</span>
+                            <span class="course-badge">EC09 303 Network Analysis & Synthesis</span>
+                            <span class="course-badge">EC09 404 Analog Communication</span>
+                            <span class="course-badge">EC09 305 Digital Electronics</span>
+                            <span class="course-badge">EC09 604 Control Systems</span>
+                            <span class="course-badge">EC09 L25 Biomedical Instrumentation</span>
+                        </div>
+                    </div>
+
+                    <div class="teaching-block">
+                        <h4>Completed Research Courses</h4>
+                        <div class="course-cloud">
+                            <span class="course-badge">Machine Learning for Signal Processing</span>
+                            <span class="course-badge">Linear and Nonlinear Optimization</span>
+                            <span class="course-badge">Adaptive Signal Processing</span>
+                            <span class="course-badge">Probability Models</span>
+                            <span class="course-badge">Deep Learning Part 1 (NPTEL)</span>
+                            <span class="course-badge">Deep Learning Part 2 (NPTEL)</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
     </div>
-  </header>
 
-  <main>
-    <!-- About Section -->
-    <section id="about">
-      <div class="hero">
-        <img src="Anoop-C-S-5.webp" alt="Dr. Anoop C. S." class="hero-avatar" onerror="this.style.display='none'">
-        <div class="hero-info">
-          <h1>Dr. Anoop C. S.</h1>
-          <p class="hero-role">Assistant Professor, Dept. of Electronics and Communication Engineering</p>
-          <p class="hero-affil">Govt. Engineering College, Sreekrishnapuram, Palakkad, Kerala, India</p>
-          <p class="hero-email">E-mail: <a href="mailto:anoopcs@gecskp.ac.in">anoopcs@gecskp.ac.in</a></p>
-          
-          <div class="badge-row">
-            <span class="profile-link">Google Scholar</span>
-            <span class="profile-link">ORCID</span>
-            <span class="profile-link">SCOPUS</span>
-            <span class="profile-link">Web of Science</span>
-            <span class="profile-link">ResearchGate</span>
-          </div>
+    <footer>
+        <p>&copy; 2026 Dr. Anoop C. S. | Built with HTML & CSS</p>
+    </footer>
 
-          <div class="badge-row" style="margin-top: 12px;">
-            <span class="interest-tag">Deep Learning</span>
-            <span class="interest-tag">Speech Recognition</span>
-            <span class="interest-tag">Machine Learning</span>
-            <span class="interest-tag">Signal Processing</span>
-            <span class="interest-tag">Natural Language Processing</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education">
-      <h2>Education</h2>
-      <div class="timeline-list">
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Ph.D. in Electrical Engineering</h3>
-            <span class="timeline-date">2019 - 2023</span>
-          </div>
-          <p class="timeline-org">Indian Institute of Science (IISc), Bengaluru, India</p>
-          <ul class="timeline-details">
-            <li><strong>Thesis Title:</strong> Automatic speech recognition for low-resource Indian languages</li>
-            <li><strong>Supervisor:</strong> Prof. A. G. Ramakrishnan, Dept. of Electrical Engineering, IISc</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Master of Engineering (M.E.)</h3>
-            <span class="timeline-date">2013 - 2015</span>
-          </div>
-          <p class="timeline-org">Indian Institute of Science (IISc), Bengaluru, India</p>
-          <ul class="timeline-details">
-            <li><strong>Specialisation:</strong> Signal Processing</li>
-            <li><strong>Supervisor:</strong> Prof. A. G. Ramakrishnan, Dept. of Electrical Engineering, IISc</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Bachelor of Technology (B.Tech.)</h3>
-            <span class="timeline-date">2000 - 2004</span>
-          </div>
-          <p class="timeline-org">Dept. of Electronics and Communication Engineering, College of Engineering, Thiruvananthapuram, Kerala, India</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-      <h2>Experience</h2>
-      <div class="timeline-list">
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Assistant Professor</h3>
-            <span class="timeline-date">2025 - Present</span>
-          </div>
-          <p class="timeline-org">Dept. of Electronics and Communication Engineering, Govt. Engineering College, Palakkad, Kerala, India</p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Assistant Professor</h3>
-            <span class="timeline-date">2022 - 2025</span>
-          </div>
-          <p class="timeline-org">Dept. of Applied Electronics and Instrumentation, Govt. Engineering College, Kozhikode, Kerala, India</p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Assistant Professor</h3>
-            <span class="timeline-date">2010 - 2022</span>
-          </div>
-          <p class="timeline-org">Dept. of Electronics and Communication Engineering, Govt. Engineering College, Sreekrishnapuram, Palakkad, Kerala, India</p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Senior System Engineer</h3>
-            <span class="timeline-date">2007 - 2010</span>
-          </div>
-          <p class="timeline-org">IBM India Private Limited, Manyata Embassy Business Park, Outer Ring Road, Nagavara, Bengaluru</p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Scientist B</h3>
-            <span class="timeline-date">2006 - 2007</span>
-          </div>
-          <p class="timeline-org">Govt. of India, New Delhi</p>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-header">
-            <h3>Programmer Analyst</h3>
-            <span class="timeline-date">2004 - 2006</span>
-          </div>
-          <p class="timeline-org">Cognizant Technology Solutions India Private Ltd., Chennai</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Detached Skills Section -->
-    <section id="skills">
-      <h2>Skills</h2>
-
-      <div class="skill-group">
-        <h3>Languages</h3>
-        <div class="skill-tags">
-          <span>Python</span>
-          <span>Shell</span>
-          <span>C</span>
-          <span>Java</span>
-          <span>HTML</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <h3>Tools &amp; Software</h3>
-        <div class="skill-tags">
-          <span>Kaldi</span>
-          <span>ESPNet</span>
-          <span>PyTorch</span>
-          <span>HTK</span>
-          <span>MATLAB</span>
-          <span>Eclipse</span>
-          <span>LaTeX</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <h3>Operating Systems</h3>
-        <div class="skill-tags">
-          <span>Unix/Linux</span>
-          <span>Windows</span>
-          <span>Mac OS</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Separate Certifications and Memberships Section -->
-    <section id="certifications">
-      <h2>Certifications and Memberships</h2>
-
-      <div class="cert-membership-grid">
-        <div class="sub-column">
-          <h3>Certifications</h3>
-          <ul>
-            <li>
-              <strong>Indo-Universal Collaboration for Engineering Education (IUCEE) International Educator Certification Program</strong>, Spring 2025 &mdash; <em>IUCEE Foundation</em>
-            </li>
-            <li>
-              <strong>Artificial Intelligence Foundation Certification</strong> &mdash; <em>Infosys Springboard</em>
-            </li>
-            <li>
-              <strong>Artificial Intelligence Primer Certification</strong> &mdash; <em>Infosys Springboard</em>
-            </li>
-            <li>
-              <strong>Sun Certified Web Component Developer (SCWCD)</strong>
-            </li>
-            <li>
-              <strong>Sun Certified Java Programmer (SCJP)</strong>
-            </li>
-          </ul>
-        </div>
-
-        <div class="sub-column">
-          <h3>Memberships</h3>
-          <ul>
-            <li>
-              <strong>IEEE Member</strong>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Publications Section -->
-    <section id="publications">
-      <h2>Publications</h2>
-      <ol class="pub-list">
-        <li>V. Madhu, M. Suresh, M. Umapathy, <strong>C. S. Anoop</strong> and P. Ezudheen, &ldquo;Exploration of time-frequency approaches for phase fraction estimation in two-phase flow systems,&rdquo; <em>Flow Measurement and Instrumentation</em>, 2026.</li>
-        <li>N. P. Jesna, <strong>C. S. Anoop</strong> and N. Anuraj, &ldquo;IoT-Based Smart Warehouse Monitoring System with Multisensor Integration and Real-Time Analytics,&rdquo; <em>2026 IEEE 5th International Conference on Signal Processing, Informatics, Communication and Energy Systems (SPICES)</em>, Kannur, India, 2026.</li>
-        <li><strong>Anoop C. S.</strong> and A. G. Ramakrishnan, &ldquo;Suitability of syllable-based modeling units for end-to-end speech recognition in Sanskrit and other Indian languages,&rdquo; <em>Expert Systems with Applications</em>, 2023.</li>
-        <li><strong>Anoop C. S.</strong> and A. G. Ramakrishnan, &ldquo;Meta-learning for Indian languages: Performance analysis and improvements with linguistic similarity measures,&rdquo; <em>IEEE Access</em>, 2023.</li>
-        <li><strong>Anoop C. S.</strong> and A. G. Ramakrishnan, &ldquo;Exploring a unified ASR for multiple South Indian languages leveraging multilingual acoustic and language models,&rdquo; <em>IEEE Spoken Language Technology Workshop (SLT)</em>, 2023.</li>
-        <li><strong>Anoop C S</strong>, Prathosh A P, AG Ramakrishnan, &ldquo;Unsupervised domain adaptation schemes for building ASR in low-resource languages,&rdquo; <em>IEEE Automatic Speech Recognition and Understanding (ASRU) Workshop</em>, 2021.</li>
-        <li>Meghanani A., <strong>C. S. Anoop</strong> and A. G. Ramakrishnan, &ldquo;An exploration of log-mel spectrogram features for Alzheimer's dementia recognition from spontaneous speech,&rdquo; <em>Proc. 8th IEEE Spoken Language Technology Workshop (SLT)</em>, 2021.</li>
-        <li>Meghanani A., <strong>C. S. Anoop</strong> and A. G. Ramakrishnan, &ldquo;Recognition of Alzheimer's Dementia from the Transcriptions of Spontaneous Speech Using fastText and CNN Models,&rdquo; <em>Frontiers in Computer Science</em>, 2021.</li>
-        <li><strong>C. S. Anoop</strong> and A. G. Ramakrishnan, &ldquo;Investigation of different G2P schemes for speech recognition in Sanskrit,&rdquo; <em>International Conference on Neural Information Processing (ICONIP)</em>, 2021.</li>
-        <li><strong>C. S. Anoop</strong> and A. G. Ramakrishnan, &ldquo;CTC-based End-to-End ASR for the Low Resource Sanskrit Language with Spectrogram Augmentation,&rdquo; <em>National Conference on Communications (NCC)</em>, 2021.</li>
-        <li><strong>C. S. Anoop</strong> and A. G. Ramakrishnan, &ldquo;Automatic Speech Recognition for Sanskrit,&rdquo; <em>2nd International Conference on Intelligent Computing, Instrumentation and Control Technologies (ICICICT)</em>, 2019.</li>
-      </ol>
-    </section>
-
-    <!-- Teaching & Courses Section -->
-    <section id="teaching">
-      <h2>Teaching &amp; Courses</h2>
-      <div class="teaching-grid">
-        <div class="course-box">
-          <h3>APJ Abdul Kalam Technological University (KTU)</h3>
-          <div class="course-list">
-            <span class="course-pill">ECT463 Machine Learning</span>
-            <span class="course-pill">221TEC004 Topics in Machine Learning</span>
-            <span class="course-pill">EC202 Signals and Systems</span>
-            <span class="course-pill">EC301 Digital Signal Processing</span>
-            <span class="course-pill">EC370 Digital Image Processing</span>
-            <span class="course-pill">EC201 Network Theory</span>
-            <span class="course-pill">EC100 Basic Electronics Engineering</span>
-            <span class="course-pill">HS 210 Life skills</span>
-            <span class="course-pill">EC333 DSP Lab</span>
-            <span class="course-pill">EC223 Electronic Design Automation Lab</span>
-            <span class="course-pill">EST200 Design and Engineering</span>
-            <span class="course-pill">AET304 Process Dynamics and Control</span>
-          </div>
-        </div>
-
-        <div class="course-box">
-          <h3>University of Calicut</h3>
-          <div class="course-list">
-            <span class="course-pill">EC09 501 Digital Signal Processing</span>
-            <span class="course-pill">EC09 L25 Probability and Random Processes</span>
-            <span class="course-pill">EC09 801 Data and Communication Networks</span>
-            <span class="course-pill">EC04 803 Communication Switching Systems</span>
-            <span class="course-pill">EC04 504 Electromagnetic Field Theory</span>
-            <span class="course-pill">EC09 303 Network Analysis &amp; Synthesis</span>
-            <span class="course-pill">EC09 404 Analog Communication</span>
-            <span class="course-pill">EC09 305 Digital Electronics</span>
-            <span class="course-pill">EC09 604 Control Systems</span>
-            <span class="course-pill">EC09 L25 Biomedical Instrumentation</span>
-          </div>
-        </div>
-
-        <div class="course-box">
-          <h3>Completed Research Courses</h3>
-          <div class="course-list">
-            <span class="course-pill">Machine Learning for Signal Processing</span>
-            <span class="course-pill">Linear and Nonlinear Optimization</span>
-            <span class="course-pill">Adaptive Signal Processing</span>
-            <span class="course-pill">Probability Models</span>
-            <span class="course-pill">Deep Learning Part 1 (NPTEL)</span>
-            <span class="course-pill">Deep Learning Part 2 (NPTEL)</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2026 Dr. Anoop C. S. | Built with HTML &amp; CSS
-  </footer>
-
+    <script>
+        const themeToggleBtn = document.getElementById('themeToggle');
+        
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                themeToggleBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggleBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+            }
+        });
+    </script>
 </body>
 </html>
